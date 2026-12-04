@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communicating as a Healthcare Team | Handbook</title>
+<meta name="description" content="An interactive handbook for new healthcare employees and interns on communication, teamwork, EHRs, AI, and HIPAA in outpatient settings.">
+<style>
+:root{
+  --navy:#12324a; --teal:#0f7c86; --teal-d:#0a5d65; --teal-l:#e3f3f4;
+  --sand:#f7f4ee; --ink:#1d2a33; --muted:#566772; --line:#d9e1e5;
+  --ok:#1b7a43; --ok-bg:#e6f5ec; --bad:#a63a2b; --bad-bg:#fbeae7; --warn-bg:#fff6dc; --warn:#8a6100;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);background:var(--sand);line-height:1.65;font-size:17px}
+h1,h2,h3,h4,button,nav,.label,.tag{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+a{color:var(--teal-d)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:8px;top:8px}
+
+/* header */
+header.site{background:var(--navy);color:#fff;padding:1.2rem 1rem 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1rem}
+.brand{display:flex;flex-direction:column;gap:.1rem;padding-bottom:.8rem}
+.brand .kicker{font:600 .75rem/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9fd6da}
+.brand .title{font:700 1.5rem/1.2 "Segoe UI",system-ui,sans-serif;margin:.25rem 0 0}
+nav.main{display:flex;gap:.35rem;overflow-x:auto;padding-bottom:0}
+nav.main button{flex:0 0 auto;background:transparent;color:#cfe3ea;border:0;border-bottom:4px solid transparent;padding:.7rem .9rem;font-size:.95rem;font-weight:600;cursor:pointer;border-radius:8px 8px 0 0}
+nav.main button:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav.main button[aria-current="page"]{color:#fff;border-bottom-color:#5fd0d8;background:rgba(255,255,255,.1)}
+
+main{padding:2rem 0 3rem}
+.view[hidden]{display:none}
+h2.page{font-size:2rem;line-height:1.2;color:var(--navy);margin:.2rem 0 .4rem}
+h2.page:focus{outline:none}
+.lede{font-size:1.15rem;color:var(--muted);max-width:760px;margin:0 0 1.5rem}
+h3{color:var(--navy);margin:1.8rem 0 .6rem;font-size:1.25rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;box-shadow:0 1px 2px rgba(18,50,74,.05)}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .55rem;border-radius:99px;background:var(--teal-l);color:var(--teal-d)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d);margin:0 0 .2rem}
+.say{background:var(--teal-l);border-left:5px solid var(--teal);padding:.8rem 1rem;border-radius:0 10px 10px 0;font-style:italic;margin:.3rem 0 1rem}
+.avoid{background:var(--bad-bg);border-left:5px solid var(--bad);padding:.8rem 1rem;border-radius:0 10px 10px 0;margin:.3rem 0 1rem}
+.policy{background:var(--warn-bg);border:1px solid #ecd48b;border-radius:10px;padding:.7rem 1rem;font-size:.95rem;margin:1.2rem 0}
+.policy strong{font-family:"Segoe UI",system-ui,sans-serif}
+
+.btn{font:600 1rem "Segoe UI",system-ui,sans-serif;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:.7rem 1.2rem;cursor:pointer}
+.btn:hover{background:var(--teal-d)}
+.btn.ghost{background:#fff;color:var(--teal-d);border:2px solid var(--teal)}
+.btn.ghost:hover{background:var(--teal-l)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* home */
+.hero{background:linear-gradient(135deg,#12324a,#0f7c86);color:#fff;border-radius:20px;padding:2.2rem 2rem;margin-bottom:1.6rem}
+.hero h2{font-size:2.1rem;line-height:1.15;margin:0 0 .6rem}
+.hero p{font-size:1.1rem;max-width:720px;margin:.4rem 0}
+.hero .motto{font:700 1.05rem "Segoe UI",system-ui,sans-serif;color:#bfeff2;margin-top:1rem}
+.navcard{text-align:left;cursor:pointer;font:inherit;width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;transition:.15s}
+.navcard:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 6px 16px rgba(18,50,74,.1)}
+.navcard b{display:block;font-family:"Segoe UI",system-ui,sans-serif;color:var(--navy);font-size:1.05rem}
+.navcard span{color:var(--muted);font-size:.95rem}
+.habits{counter-reset:h;list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.habits li{counter-increment:h;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem .8rem 3.4rem;position:relative}
+.habits li::before{content:counter(h);position:absolute;left:.9rem;top:.7rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 .9rem "Segoe UI",sans-serif}
+
+/* team diagram */
+.diagram{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem}
+.rolegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+.rolebox{background:var(--teal-l);border:2px solid var(--teal);border-radius:12px;padding:.7rem .8rem;text-align:center}
+.rolebox b{display:block;font-family:"Segoe UI",sans-serif;color:var(--navy);font-size:.98rem}
+.rolebox span{font-size:.85rem;color:var(--muted);line-height:1.3;display:block;margin-top:.2rem}
+.rolebox.pt{background:#fff;border-style:dashed}
+.arrows{text-align:center;color:var(--teal);font-size:1.6rem;line-height:1.1;margin:.4rem 0;letter-spacing:.6em}
+.ehrbar{background:var(--navy);color:#fff;border-radius:12px;padding:.9rem 1rem;text-align:center}
+.ehrbar b{font-family:"Segoe UI",sans-serif;font-size:1.1rem}
+.ehrbar span{display:block;color:#bfeff2;font-size:.9rem}
+.big{font:700 1.35rem/1.3 "Segoe UI",sans-serif;color:var(--navy);text-align:center;margin:1.6rem 0 .4rem}
+@media (max-width:600px){.tbl{font-size:.88rem}.tbl th,.tbl td{padding:.5rem}}
+/* stepper */
+.steps{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.steps button,.chips button{font:600 .95rem "Segoe UI",system-ui,sans-serif;border:2px solid var(--line);background:#fff;color:var(--navy);padding:.55rem .9rem;border-radius:99px;cursor:pointer}
+.steps button:hover,.chips button:hover{border-color:var(--teal)}
+.steps button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 1.2rem}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:.5rem 0 1rem}
+.progress>i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.pager{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem 1.4rem;margin:.8rem 0 1rem}
+.meta p{margin:0}
+
+/* details */
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:.6rem 0;overflow:hidden}
+summary{cursor:pointer;padding:.9rem 1.1rem;font:700 1.02rem "Segoe UI",system-ui,sans-serif;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--teal)}
+details[open] summary::after{content:"–"}
+details[open] summary{background:var(--teal-l)}
+details .body{padding:.2rem 1.1rem 1rem}
+
+/* verify */
+.verify{display:grid;gap:.6rem}
+.verify button{display:flex;gap:1rem;align-items:center;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;cursor:pointer;font:inherit}
+.verify button:hover{border-color:var(--teal)}
+.verify .ltr{flex:0 0 2.6rem;height:2.6rem;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 1.3rem "Segoe UI",sans-serif}
+.verify .txt b{font-family:"Segoe UI",sans-serif;color:var(--navy)}
+.verify .more{display:none;color:var(--muted);font-size:.95rem}
+.verify button[aria-expanded="true"] .more{display:block}
+.verify button[aria-expanded="true"]{border-color:var(--teal);background:var(--teal-l)}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{margin:.5rem 0}
+.checklist label{display:flex;gap:.7rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;cursor:pointer}
+.checklist input{margin-top:.35rem;width:1.1rem;height:1.1rem;accent-color:var(--teal)}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+
+/* scenarios */
+.scn h4{margin:.1rem 0 .4rem;color:var(--navy);font-size:1.1rem}
+.scn .reveal{margin-top:.8rem;display:none}
+.scn.open .reveal{display:block}
+
+/* quiz */
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:2px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:.55rem 0;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt[disabled]{cursor:default}
+.fb{border-radius:12px;padding:.9rem 1.1rem;margin:1rem 0}
+.fb.right{background:var(--ok-bg);border:1px solid var(--ok)}
+.fb.wrong{background:var(--bad-bg);border:1px solid var(--bad)}
+.score{font:800 3rem "Segoe UI",sans-serif;color:var(--navy);margin:.2rem 0}
+
+/* table-ish */
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);font-size:.97rem}
+.tbl th,.tbl td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--navy);color:#fff;font-family:"Segoe UI",sans-serif;font-size:.85rem;letter-spacing:.04em}
+
+ol.refs{padding-left:1.2rem}
+ol.refs li{margin:.7rem 0}
+footer{background:var(--navy);color:#cfe3ea;padding:2rem 0;font-size:.92rem}
+footer .motto{font:700 1.05rem "Segoe UI",sans-serif;color:#fff}
+@media (max-width:600px){body{font-size:16px}.hero{padding:1.5rem 1.2rem}.hero h2{font-size:1.7rem}h2.page{font-size:1.65rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <span class="kicker">A Handbook for New Healthcare Employees and Interns</span>
+      <p class="title">Communicating as a Healthcare Team</p>
+    </div>
+    <nav class="main" id="nav" aria-label="Main sections"></nav>
+  </div>
+</header>
+
+<main id="content" class="wrap">
+
+<!-- START -->
+<section class="view" id="start" aria-labelledby="h-start">
+  <div class="hero">
+    <h2 id="h-start" class="page" tabindex="-1" style="color:#fff">Welcome to the team. Let's talk about how we talk.</h2>
+    <p>We often picture healthcare communication as a doctor talking to a patient. In reality, a patient's experience starts at the front desk, and good care depends on receptionists, medical assistants, nurses, interns, and physicians understanding one another. This handbook helps new employees see how the whole team connects, and how the EHR and AI carry information between them.</p>
+    <p class="motto">Different roles. Equal respect. Shared responsibility. One purpose: patient care.</p>
+  </div>
+
+  <h3 style="margin-top:0">Four things this handbook teaches</h3>
+  <div class="grid g2">
+    <button class="navcard" data-go="team"><b>1. Understand the Team →</b><span>How different roles contribute to the patient experience and depend on one another.</span></button>
+    <button class="navcard" data-go="journey"><b>2. Communicate Effectively →</b><span>Adapt your message to different audiences, situations, and responsibilities.</span></button>
+    <button class="navcard" data-go="tech"><b>3. Understand the Technology →</b><span>How EHRs and AI connect workflows, and where their limits are.</span></button>
+    <button class="navcard" data-go="privacy"><b>4. Protect Patient Trust →</b><span>HIPAA, confidentiality, professional ethics, and shared accountability.</span></button>
+  </div>
+
+  <h3>More to explore</h3>
+  <div class="grid g3" id="homecards"></div>
+
+  <h3>Six habits worth remembering</h3>
+  <ol class="habits">
+    <li><b>Know your audience.</b> Identify who you're talking to and what they need before choosing your words or channel.</li>
+    <li><b>Confirm before you repeat.</b> Check the correct patient, source, date, and meaning before repeating an EHR entry.</li>
+    <li><b>Stay in your lane of access.</b> Use only the access and channels authorized for your role; shared systems do not mean unrestricted access.</li>
+    <li><b>Separate known from unverified.</b> Distinguish what you know from what needs verification or clinician judgment.</li>
+    <li><b>Escalate early.</b> Time-sensitive symptoms, safety concerns, possible record errors, and privacy issues go through the clinic's approved pathway.</li>
+    <li><b>Close the loop.</b> Know who will act, by when, and whether they received and understood the message.</li>
+  </ol>
+
+  <div class="policy"><strong>Policy check required.</strong> This is a communication-learning tool, not a replacement for your clinic's training, policies, or emergency procedures. Wherever you see this marker, confirm your clinic's own process.</div>
+</section>
+
+<!-- TEAM -->
+<section class="view" id="team" hidden aria-labelledby="h-team">
+  <h2 class="page" id="h-team" tabindex="-1">Understand the team</h2>
+  <p class="lede">A patient's experience begins well before they meet the physician. The first person they tell a concern to may be at the front desk, and if information is lost anywhere along the way, everyone downstream is working with less than they need.</p>
+
+  <div class="grid g2">
+    <div class="card"><p class="label">What often gets overlooked</p><p style="margin:0">Healthcare communication is usually pictured as doctor ↔ patient. In practice, a receptionist hears the first concern, a medical assistant gathers the information the physician's evaluation relies on, a nurse coordinates care and follow-up, and even interns can notice things that matter.</p></div>
+    <div class="card"><p class="label">How the EHR fits in</p><p style="margin:0">The EHR is the shared system every one of these roles uses. It connects them digitally, but each person may have different permissions, responsibilities, and screens within it. The EHR carries the information. People still have to understand it and act on it.</p></div>
+  </div>
+
+  <h3>One patient, one shared record</h3>
+  <div class="diagram" role="img" aria-label="Diagram: the patient, front desk, medical assistant, nurse, physician, and interns or trainees all connect to the shared electronic health record, which supports role-based access, documentation, and coordination.">
+    <div class="rolegrid" aria-hidden="true">
+      <div class="rolebox pt"><b>Patient</b><span>Concerns, experiences, health information</span></div>
+      <div class="rolebox"><b>Front desk</b><span>Registration and first concerns</span></div>
+      <div class="rolebox"><b>Medical assistant</b><span>Intake and information collection</span></div>
+      <div class="rolebox"><b>Nurse</b><span>Clinical coordination and support</span></div>
+      <div class="rolebox"><b>Physician</b><span>Evaluation and treatment decisions</span></div>
+      <div class="rolebox"><b>Interns / trainees</b><span>Supervised learning and contributions</span></div>
+    </div>
+    <div class="arrows" aria-hidden="true">↓↓↓</div>
+    <div class="ehrbar" aria-hidden="true"><b>Electronic Health Record</b><span>Shared information system · Role-based access · Documentation · Coordination</span></div>
+  </div>
+  <p class="big">Technology connects information. Human communication connects people.</p>
+
+  <h3>A practical example: a neurology visit</h3>
+  <table class="tbl">
+    <thead><tr><th scope="col">Who</th><th scope="col">What happens</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" style="background:#f1f5f7;color:var(--navy)">Receptionist</th><td>The patient mentions a concern while checking in.</td></tr>
+      <tr><th scope="row" style="background:#f1f5f7;color:var(--navy)">Medical assistant</th><td>During intake, the patient reports a change in medication.</td></tr>
+      <tr><th scope="row" style="background:#f1f5f7;color:var(--navy)">Nurse</th><td>Receives the relevant information and coordinates clinical follow-up within their role.</td></tr>
+      <tr><th scope="row" style="background:#f1f5f7;color:var(--navy)">Physician</th><td>Uses what the team gathered to inform the clinical evaluation.</td></tr>
+      <tr><th scope="row" style="background:#f1f5f7;color:var(--navy)">Intern</th><td>Learns through observation and passes along relevant information under supervision.</td></tr>
+      <tr><th scope="row" style="background:#f1f5f7;color:var(--navy)">EHR</th><td>Supports documentation and authorized sharing of relevant information.</td></tr>
+    </tbody>
+  </table>
+  <div class="card" style="margin-top:1rem"><b>The catch:</b> even when something is documented in the EHR, there's no guarantee another employee has seen it, understood why it matters, or knows that action is needed. That gap is what good communication closes. <small>(Illustrative example, not a documented incident.)</small></div>
+
+  <h3>What the research says</h3>
+  <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+    <div class="card"><p class="label">Taneja et al. (2025)</p><p style="margin:0">Employees on the same Epic system had different workflows, information displays, and communication challenges.</p></div>
+    <div class="card"><p class="label">Olakotan et al. (2025)</p><p style="margin:0">Fragmented information, complicated interfaces, and documentation burden can disrupt workflows.</p></div>
+    <div class="card"><p class="label">Medical assistant interview</p><p style="margin:0">Technology makes information accessible, but employees still adapt how they communicate to each patient and situation.</p></div>
+    <div class="card"><p class="label">Hoffman &amp; Ford (2009)</p><p style="margin:0">Communication in organizations is shaped by context, audience, professional authority, and power relationships.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:1.2rem"><b>A team, not a ladder.</b> Every role has different responsibilities and equal professional respect. An intern can ask a question, a front desk employee can flag a concern, and a medical assistant can respectfully point out a discrepancy without being dismissed because of a job title. Speaking up doesn't mean acting beyond your scope. It means making sure the right person gets the information.</div>
+
+  <div class="pager"><span></span><button class="btn" data-go="journey">Next: follow a patient visit →</button></div>
+</section>
+
+<!-- JOURNEY -->
+<section class="view" id="journey" hidden aria-labelledby="h-journey">
+  <h2 class="page" id="h-journey" tabindex="-1">Follow a patient visit</h2>
+  <p class="lede">Seven moments in an illustrative outpatient visit. Click a step to see who leads, what to say, and what to avoid. This is a teaching model, not a mandated sequence.</p>
+  <div class="steps" id="stepBtns" role="group" aria-label="Visit steps"></div>
+  <div class="card" id="stepPanel" aria-live="polite"></div>
+  <div class="pager">
+    <button class="btn ghost" id="prevStep">← Previous</button>
+    <button class="btn" id="nextStep">Next step →</button>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="view" id="roles" hidden aria-labelledby="h-roles">
+  <h2 class="page" id="h-roles" tabindex="-1">Choose your role</h2>
+  <p class="lede">Everyone sees the same patient from a different seat. Pick a role to see what it typically communicates about and who to route to. Access to the EHR is not identical across roles, and technical visibility is never permission to view or act.</p>
+  <div class="chips" id="roleBtns" role="group" aria-label="Roles"></div>
+  <div class="card" id="rolePanel" aria-live="polite"></div>
+
+  <h3>"What do I say?" script cards</h3>
+  <p>The same fact is said differently depending on who is listening.</p>
+  <div class="chips" id="audBtns" role="group" aria-label="Choose audience">
+    <button data-a="p" aria-pressed="true">To the patient</button>
+    <button data-a="c" aria-pressed="false">To a clinician or coworker</button>
+  </div>
+  <div class="grid g2" id="scripts"></div>
+
+  <h3>How to pass information to a teammate</h3>
+  <div class="card">
+    <p style="margin-top:0">When you need to tell a nurse or doctor something important, you can't just hope they saw it in the chart. A simple four-part script called <b>SBAR</b> (from the AHRQ TeamSTEPPS teamwork program) helps you say the right things, in order, in about 30 seconds.</p>
+    <p class="label">Example: you're a medical assistant telling the nurse</p>
+    <div class="grid g2">
+      <div class="say" style="margin:0"><b>Situation</b> (what's happening?)<br>“The patient says their medication is different from what's in the chart.”</div>
+      <div class="say" style="margin:0"><b>Background</b> (what should they know?)<br>“The list was last confirmed at a previous visit.”</div>
+      <div class="say" style="margin:0"><b>Assessment</b> (what's the problem?)<br>“There's a mismatch I can't resolve in my role.”</div>
+      <div class="say" style="margin:0"><b>Recommendation</b> (what do you need?)<br>“Could you review it and tell me who should update the record?”</div>
+    </div>
+    <p style="margin-bottom:0"><b>Then close the loop:</b> make sure they heard you. Ask, “Does that make sense? Can you confirm you've got it?” and wait for a yes. A note saved in the chart is not proof anyone read it.</p>
+  </div>
+</section>
+
+<!-- EHR & AI -->
+<section class="view" id="tech" hidden aria-labelledby="h-tech">
+  <h2 class="page" id="h-tech" tabindex="-1">EHR &amp; AI lab</h2>
+  <p class="lede">Technology can put information in one place. It cannot make sure everyone sees it, understands it, or owns the next step.</p>
+
+  <h3 style="margin-top:0">The VERIFY routine</h3>
+  <p>Click each letter. VERIFY is an original teaching mnemonic created for this handbook, not a published medical or EHR standard.</p>
+  <div class="verify" id="verify"></div>
+
+  <h3>What a shared EHR does and does not do</h3>
+  <div class="grid g2">
+    <div class="card"><p class="label">It can</p>
+      <ul style="margin:0;padding-left:1.1rem"><li>Keep a longitudinal record in one place</li><li>Support message routing and shared documentation</li></ul></div>
+    <div class="card"><p class="label">It cannot guarantee</p>
+      <ul style="margin:0;padding-left:1.1rem"><li>That a recipient read, understood, or accepted a task</li><li>That every entry is current. Old lists, patient reports, imported results, and generated text are not equivalent</li><li>That every role sees the same screen</li></ul></div>
+  </div>
+  <p>If you suspect an error, use your clinic's approved amendment, addendum, or escalation workflow. Never silently change another professional's work.</p>
+
+  <h3>Five-question AI check</h3>
+  <p>Tick each box before using any AI-generated content.</p>
+  <ul class="checklist">
+    <li><label><input type="checkbox"><span>Is this specific tool approved for this task, role, and type of data?</span></label></li>
+    <li><label><input type="checkbox"><span>Can I identify the source material, and does the output preserve the patient's context?</span></label></li>
+    <li><label><input type="checkbox"><span>Does the output conflict with the patient's report, the chart, or clinician instructions?</span></label></li>
+    <li><label><input type="checkbox"><span>Who is the responsible human reviewer, and what must they verify?</span></label></li>
+    <li><label><input type="checkbox"><span>If it is uncertain or wrong, how do I flag and correct it under policy?</span></label></li>
+  </ul>
+  <div class="grid g2" style="margin-top:1rem">
+    <div class="card"><p class="label">Pitfall 1: automation bias</p><p style="margin:0">Over-trusting generated recommendations because they sound fluent.</p></div>
+    <div class="card"><p class="label">Pitfall 2: algorithm aversion</p><p style="margin:0">Rejecting a useful output only because AI produced it. Aim for calibrated reliance within your role and institutional oversight.</p></div>
+  </div>
+  <div class="avoid" style="margin-top:1rem"><b>Never</b> paste identifiable patient information into a public AI tool unless it is specifically authorized under your employer's policy and agreements.</div>
+
+  <h3>Case study: one platform, different workflows</h3>
+  <div class="card">
+    <p>Taneja et al. (2025) interviewed 66 people across seven clinical programs at a Canadian hospital after an Epic implementation. Participants reported benefits like better communication and record access alongside information overload, more clerical tasks, and difficulties in some outpatient settings.</p>
+    <p style="margin-bottom:0"><b>Takeaway:</b> technology is experienced through local roles and workflows. Ask, <i>"Where is the definitive information for my role, and who do I contact if I can't find it?"</i></p>
+  </div>
+
+  <h3>Case study: Epic security review (2026)</h3>
+  <div class="card">
+    <p>According to Rowland (Sept. 30, 2026) and Whittaker (Oct. 2, 2026), Epic slowed parts of product development to address vulnerabilities found through AI-assisted testing. Reports described possible unauthorized viewing of records in certain configurations without an audit record. They did <b>not</b> establish that every Epic chart was compromised.</p>
+    <p style="margin-bottom:0"><b>If a patient asks:</b> acknowledge the concern, make no unverified guarantees, offer the clinic's official privacy contact, and point them to verified portal or phone channels. Never treat a news report as proof that a particular patient's record was breached.</p>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="view" id="privacy" hidden aria-labelledby="h-privacy">
+  <h2 class="page" id="h-privacy" tabindex="-1">Trust &amp; privacy: HIPAA in everyday communication</h2>
+  <p class="lede">Protecting privacy is not one person's or one department's job. From interns and receptionists to medical assistants, nurses, and physicians, everyone plays a role. Effective communication means knowing not only what to share, but who needs it, why, and how.</p>
+
+  <div class="card">
+    <p style="margin:0">The Health Insurance Portability and Accountability Act (HIPAA, 1996) is a federal law. Its <b>Privacy Rule</b> protects identifiable health information held or transmitted by covered entities and their business associates, whether spoken, written, or electronic. The <b>Security Rule</b> covers safeguards for electronic protected health information. You are not expected to memorize the law. You are expected to know how it shapes everyday communication.</p>
+  </div>
+
+  <h3>Patient rights: what to know and what to say</h3>
+  <div id="rights"></div>
+  <p><small>Explain the process; do not make legal determinations or promise an outcome. Sources: HHS guidance (see Sources).</small></p>
+
+  <h3>Privacy and teamwork are compatible</h3>
+  <div class="card">
+    <p style="margin:0">HIPAA permits appropriate uses and disclosures for treatment, payment, and healthcare operations. It does <b>not</b> require the care team to stop sharing what is necessary for patient care. The minimum necessary standard does not apply to disclosures to or requests by healthcare providers for treatment, but role-based access and clinic policies still matter.</p>
+  </div>
+
+  <h3>Privacy at each point in the visit</h3>
+  <div class="grid g2" id="privJourney"></div>
+
+  <h3>Practice situations</h3>
+  <p>Click a card to reveal a suggested response. These are illustrative training examples, not interview findings.</p>
+  <div class="grid g2" id="privScn"></div>
+  <div class="policy"><strong>Policy check required.</strong> Your clinic's privacy officer, identity-verification steps, and incident-reporting pathway may differ.</div>
+</section>
+
+<!-- SCENARIOS -->
+<section class="view" id="scenarios" hidden aria-labelledby="h-scn">
+  <h2 class="page" id="h-scn" tabindex="-1">Real situations</h2>
+  <p class="lede">Read the situation, decide what you would do, then reveal the recommended response. Some scenarios are adapted from a neurology medical assistant interview; all details are illustrative.</p>
+  <div class="grid g2" id="scnGrid"></div>
+
+  <h3>Quick decision map</h3>
+  <ol class="habits" style="counter-reset:h">
+    <li><b>Start:</b> What is the patient or colleague trying to accomplish?</li>
+    <li><b>Urgent?</b> If there is immediate safety urgency, use the clinic's urgent clinical pathway, not a routine inbox.</li>
+    <li><b>Clinical?</b> Interpretation or treatment decisions go to an authorized clinician.</li>
+    <li><b>Access, amendment, billing, portal security, or privacy?</b> Route to the designated team.</li>
+    <li><b>Accurate and appropriate to share?</b> If uncertain, verify first.</li>
+    <li><b>Choose the words:</b> plain language for the patient, a specific action-focused handoff for the team.</li>
+    <li><b>Own the next step:</b> confirm who does what and the follow-up.</li>
+  </ol>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="quiz" hidden aria-labelledby="h-quiz">
+  <h2 class="page" id="h-quiz" tabindex="-1">Practice game: 17 decisions</h2>
+  <p class="lede">Pick the best response. You'll see why, not just whether you were right. Everything here is fictional. Never type real patient information. Your score is for practice, not a measure of professional competence.</p>
+  <div class="card" id="quizBox"></div>
+</section>
+
+<!-- SOURCES -->
+<section class="view" id="sources" hidden aria-labelledby="h-src">
+  <h2 class="page" id="h-src" tabindex="-1">Sources &amp; methodology</h2>
+  <p class="lede">This handbook combines peer-reviewed research, professional interviews, organizational communication theory, industry reporting, and federal guidance.</p>
+
+  <h3 style="margin-top:0">How to read the evidence</h3>
+  <div class="grid g2">
+    <div class="card"><p class="label">Research-backed</p><p style="margin:0">EHR usability and documentation burden, context-dependent effects of Epic implementation, AI trust and oversight, and organizational communication.</p></div>
+    <div class="card"><p class="label">Interview examples</p><p style="margin:0">A neurology MA described medication confirmation and a patient's payment-call hesitation. These illustrate challenges; they are not prevalence estimates.</p></div>
+    <div class="card"><p class="label">Original teaching tools</p><p style="margin:0">VERIFY and the practice scenarios were created for this handbook. They are not published standards or validated clinic policies.</p></div>
+    <div class="card"><p class="label">Framework</p><p style="margin:0">Situated communication: a message depends on its audience, purpose, timing, setting, power relationship, and consequences (Hoffman &amp; Ford, 2009).</p></div>
+  </div>
+
+  <h3>1. EHRs and healthcare communication</h3>
+  <ol class="refs" id="refs1"></ol>
+  <h3>2. AI, trust, and professional responsibility</h3>
+  <ol class="refs" id="refs2"></ol>
+  <h3>3. Organizational rhetoric</h3>
+  <ol class="refs" id="refs3"></ol>
+  <h3>4. Case study: Epic Systems and patient privacy</h3>
+  <ol class="refs" id="refs4"></ol>
+  <h3>5. Primary research: interviews</h3>
+  <ol class="refs" id="refs5"></ol>
+  <h3>6. HIPAA, patient rights, privacy (U.S. Dept. of Health and Human Services)</h3>
+  <ol class="refs" id="refs6"></ol>
+  <h3>7. Teamwork tools</h3>
+  <ol class="refs" id="refs7"></ol>
+
+  <h3>About this project</h3>
+  <div class="card">
+    <p><b>Who it's for.</b> Primarily newly hired employees and interns in outpatient settings, especially medical assistants and patient-facing administrative staff, with neurology practices as a workplace example. Also useful for nurses, physicians, front desk staff, clinical trainees, and supervisors who want stronger teamwork and communication.</p>
+    <p style="margin:0">Developed by Sabrina Smokler for WRT 307: Advanced Writing Studio at Syracuse University under Professor Susan Woltman. It builds on Module 2 research on how electronic health records and artificial intelligence influence situated workplace communication in healthcare.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="motto">Different roles. Equal respect. Shared responsibility. One purpose: patient care.</p>
+    <p>An educational communication resource. It is not medical, legal, or HIPAA compliance advice and does not replace your employer's training or policies. All dialogue and scenarios are illustrative and use fictional details.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const SECTIONS=[
+ {id:"start",label:"Start Here",desc:"Six habits and who this is for"},
+ {id:"team",label:"The Team",desc:"How every role connects through the EHR"},
+ {id:"journey",label:"Patient Journey",desc:"Seven moments, what to say at each"},
+ {id:"roles",label:"My Role",desc:"How each role talks to patients and to each other"},
+ {id:"tech",label:"EHR & AI",desc:"VERIFY routine and AI checks"},
+ {id:"privacy",label:"Trust & Privacy",desc:"HIPAA rights and confidentiality"},
+ {id:"scenarios",label:"Scenarios",desc:"Eight real-world situations"},
+ {id:"quiz",label:"Quiz",desc:"17 practice decisions with feedback"},
+ {id:"sources",label:"Sources",desc:"Research behind the handbook"}
+];
+
+const STEPS=[
+ {t:"Scheduling & first contact",moment:"Patient calls, sends a portal message, or requests a visit.",who:"Front desk / scheduling",best:"Clarify logistics without asking unnecessary clinical details, and route symptom questions to clinical staff.",say:"I can help with scheduling. For questions about symptoms or the urgency of an appointment, I'll connect you with our clinical team using our office process.",avoid:"Offering a diagnosis, or telling someone that a possibly urgent symptom can safely wait."},
+ {t:"Arrival & registration",moment:"Patient arrives and may feel rushed or reluctant to repeat information.",who:"Front desk / registration",best:"Use clinic-approved identity verification in a suitably private way, explain why information is requested, and resolve discrepancies through authorized workflows.",say:"We verify details to make sure information is attached to the right record. If you have concerns about what we're asking for, I can explain our process or bring in a supervisor.",avoid:"Discussing sensitive details audibly in a public waiting room."},
+ {t:"Rooming & intake",moment:"Patient describes concerns and reviews medication history.",who:"Medical assistant / authorized clinical support",best:"Listen first, verify directly with the patient, note uncertainty, and stay within scope for measurement, documentation, and notification.",say:"I see a medication listed here. Are you still taking it, and is this dose current? I'll flag any differences for the clinician to review.",avoid:"Treating an old EHR entry as confirmed current information, or making independent treatment changes."},
+ {t:"Pre-visit handoff",moment:"A medication, symptom, allergy, or documentation question needs attention.",who:"MA to nurse / physician / advanced practice clinician",best:"Give a concise, relevant update and explicitly ask for a decision or assessment. Choose urgency and channel using local standards.",say:"During intake, the patient said their current medication differs from the list. I have not changed the order. Could you review the discrepancy during this visit?",avoid:"Assuming the clinician noticed a note just because it was saved."},
+ {t:"Clinical encounter",moment:"Clinician evaluates symptoms and explains next steps.",who:"Physician / NP / PA / nurse, as authorized",best:"Separate care decisions from administrative coordination, and leave clinical counseling to qualified personnel.",say:"The clinician will explain the medical meaning of that result. I can help you find the follow-up instructions and connect you with the right person.",avoid:"Paraphrasing a medical decision beyond your training or role."},
+ {t:"Checkout & follow-up",moment:"Patient leaves with questions about appointments, the portal, instructions, or tests.",who:"Checkout / MA / referrals staff",best:"Confirm the documented plan and who owns each task, offer accessible logistics, and route clinical uncertainty back for clarification.",say:"I can help schedule the follow-up. For whether a medication should change, I'll ask the clinician to clarify the instructions.",avoid:"Inventing a follow-up plan from an incomplete or unverified note."},
+ {t:"After-visit communication",moment:"Portal message, correction request, refill question, or possible phishing attempt.",who:"Front desk / clinical inbox / records or privacy staff",best:"Verify identity and channel, route to the responsible team, and promise a next step only if policy supports it.",say:"I can help route this question to the appropriate team. If you received an unexpected link, please use the clinic's verified contact information rather than the message itself.",avoid:"Disclosing results to an unverified caller, or putting PHI into unapproved tools."}
+];
+
+const ROLES=[
+ {n:"Front desk / registration",about:"Scheduling, check-in, forms, administrative processes.",route:"Clinical team for symptoms; supervisor or privacy staff for disputed requests.",tip:"You are often the first voice a patient hears. Your observations matter—pass them on."},
+ {n:"Medical assistant",about:"Intake facts, medication confirmation, observed discrepancies.",route:"Nurse or clinician for assessment; records owner for corrections.",tip:"Verify with the patient rather than assuming the chart is current, then flag differences."},
+ {n:"Nurse",about:"Clinical assessment, triage, and education within authorized scope.",route:"Treating clinician and the appropriate clinical team.",tip:"Explain handoffs clearly. Don't assume a colleague's screen matches yours."},
+ {n:"Physician / NP / PA",about:"Clinical evaluation, diagnosis, treatment decisions.",route:"Team members for follow-through and clinical coordination.",tip:"Invite questions and acknowledge concerns, especially from newcomers."},
+ {n:"Intern / trainee",about:"Information gathering and communication under assigned supervision.",route:"Your named supervisor or preceptor. Never imply independent authority.",tip:"Ask early. Asking is professional, not weak. Never borrow credentials."},
+ {n:"Records, IT, security, privacy",about:"Record integrity, system problems, access and privacy inquiries.",route:"Authorized technical or privacy escalation channel.",tip:"You are the destination for many escalations. Reply so the sender knows it landed."}
+];
+
+const SCRIPTS=[
+ {k:"Medication list differs",p:"Thank you for clarifying. I'll make sure the clinician knows.",c:"Patient reports taking X rather than listed Y; please review during the encounter."},
+ {k:"A portal result appears",p:"The clinical team can explain what the result means.",c:"Patient asks about a result posted today. Which team should respond?"},
+ {k:"A sensitive request causes concern",p:"I understand why you'd want to verify this request.",c:"Patient is uncomfortable sharing payment data by phone. Please confirm approved alternatives."},
+ {k:"The record may be inaccurate",p:"You can ask the office about its record-correction process.",c:"Possible discrepancy in [field], source [patient/report], time [__]. Please advise the approved correction path."},
+ {k:"AI summary conflicts with chart",p:"The team is reviewing the information for accuracy.",c:"Generated summary appears inconsistent with the verified source. Human review needed before use."}
+];
+
+const VERIFY=[
+ ["V","Verify","Verify patient identity and the correct encounter before speaking or charting."],
+ ["E","Examine","Examine the origin, timestamp, and status of the data."],
+ ["R","Reconcile","Reconcile differences by asking the patient or an authorized colleague rather than guessing."],
+ ["I","Identify","Identify your responsibility and the person who can decide or correct the information."],
+ ["F","Forward","Forward concerns through the appropriate communication channel."],
+ ["Y","Yield","Yield a closed loop: document what was communicated, confirm ownership, and follow up per policy."]
+];
+
+const RIGHTS=[
+ ["Access records","Patients generally may inspect or obtain copies of information in designated record sets, with limited exceptions.","I can help you find our medical-records request process."],
+ ["Request corrections (amendments)","Patients may request corrections to certain records; a request can be denied under specified circumstances. You do not decide, and you do not overwrite a clinician's note.","Let me connect you with the team that reviews amendment requests."],
+ ["Confidential communications","Patients may request alternative contact methods or locations. Covered providers must accommodate reasonable requests.","Which contact method would you prefer? I'll follow our confidential-contact procedure."],
+ ["Notice of privacy practices","Patients can learn how their information is used and disclosed and how to exercise their rights.","Here is our privacy notice. I can also connect you with our privacy office."],
+ ["Request restrictions","Patients can request restrictions on certain uses or disclosures. Organizations generally need not agree, except in specified circumstances such as certain fully self-paid services. Don't promise approval.","I'll pass your request to the right team so they can review it."],
+ ["Accounting of disclosures","Patients can request an accounting of certain disclosures. It does not cover every disclosure, including many routine treatment, payment, and operations disclosures.","I'll connect you with our records or privacy team about that."],
+ ["File a privacy complaint","Patients can complain to the organization or to the HHS Office for Civil Rights without retaliation. Listen, document or route per policy, and explain the pathway.","I'm sorry for the concern. Let me show you how to reach our privacy officer."]
+];
+
+const PRIV_J=[
+ ["Scheduling","Verify identity using approved procedures before sharing details. Confirm preferred contact method."],
+ ["Check-in","Speak discreetly and offer a private setting for sensitive questions where feasible."],
+ ["Rooming","Explain why you need information. Ask about preferences on a companion's presence."],
+ ["Clinical handoff","Share relevant information through approved channels. Don't withhold treatment information out of misunderstanding HIPAA."],
+ ["Documentation","Confirm the right patient and task, lock your screen when you step away, never borrow credentials."],
+ ["Checkout & follow-up","Verify the recipient and use approved contact methods before sending instructions or records."],
+ ["AI & EHR","Never enter identifiable patient information into unapproved tools. Follow incident-reporting procedures."]
+];
+
+const PRIV_S=[
+ ["A family member calls asking for test results","A relationship alone is not automatic permission, and HIPAA can allow relevant sharing with people involved in care in the right circumstances. Follow your verification and disclosure procedures.","“I can help determine the appropriate way to handle your request.”"],
+ ["An intern recognizes a friend's name in the system","Do not open the chart out of curiosity. Technical access is not permission. Access only what an authorized assignment requires. Supervisors should welcome the question without shaming the trainee.","“I know this patient personally. Who should handle this?”"],
+ ["Two coworkers discuss a diagnosis in an elevator","Consider who might overhear. Speak up respectfully, whatever the seniority.","“Could we finish this conversation somewhere more private?”"],
+ ["A message goes to the wrong recipient","Report the suspected incident immediately through approved privacy/security procedures. Don't hide it or decide on your own whether it is harmless or a reportable breach.","“I think I sent this to the wrong person. Who do I report this to?”"],
+ ["A patient asks if their data is secure after the Epic news","Acknowledge the concern, avoid guarantees, and direct them to the clinic's verified contact or privacy channel.","“That's a fair question. I can't promise anything I can't verify, but I can connect you with our privacy office.”"],
+ ["An employee wants to paste a chart into a public AI tool","Do not submit identifiable patient information. Ask a supervisor or privacy/IT team which tools are approved and for what.","“Let's check which tools we're approved to use for this.”"]
+];
+
+const SCN=[
+ {t:"A. The patient thinks a call is a scam",s:"A patient refuses to give payment details over the phone. (Adapted from an interview example.)",r:"Respect the hesitation, describe only verified office procedure, offer approved ways to contact the clinic independently, and involve a supervisor if needed.",say:"I understand being cautious about information over the phone. You can verify that you're speaking with our office using the number on our official website. I can also explain our approved options.",avoid:"“Trust me, it's safe,” or pressuring the patient.",why:"The patient is evaluating credibility, not just refusing an admin task."},
+ {t:"B. The patient can't recall a medication dose",s:"During a neurology intake, the patient is unsure of their dose.",r:"Ask non-leading questions, record the uncertainty per policy, use an approved list or collateral source if appropriate, and tell the clinician what remains unverified.",say:"It's okay if you don't remember the dose right now. I'll note that we need to confirm it and ask the clinician how best to proceed.",avoid:"Inventing a dose, or treating the EHR list as proof of current use.",why:"A respectful approach protects accuracy and the patient's dignity."},
+ {t:"C. You notice a possible allergy error",s:"The patient reports an allergy that doesn't match the chart.",r:"Follow your clinic's immediate safety communication process and notify the clinical team before relevant care proceeds. Correct only within your role.",say:"I need to share a possible allergy discrepancy with the clinical team so they can confirm it before making care decisions.",avoid:"Quietly overwriting the record or assuming someone else will notice.",why:"Potential harm makes the timing and ownership of the handoff important."},
+ {t:"D. An intern asks to use your login",s:"A trainee can't open a chart they need and asks to borrow your credentials.",r:"Decline, connect them with a supervisor and legitimate access support, and keep patient information in approved channels.",say:"I can't share my login, but I can help you reach your preceptor or our access-support team.",avoid:"Credential sharing, or screenshots sent to personal accounts.",why:"Access rules matter even when someone is just trying to help."},
+ {t:"E. An AI draft includes an unsupported diagnosis",s:"An approved drafting tool produces a fluent but inaccurate sentence.",r:"Stop distribution, identify the conflicting source, and send it to the responsible authorized reviewer.",say:"This draft doesn't match the source documentation. It needs review and correction before it can be used.",avoid:"Copying a persuasive-sounding draft into a patient message.",why:"Fluency is not clinical accuracy."},
+ {t:"F. A result appears before the clinician explains it",s:"A patient sees a result in the portal and asks the checkout worker what it means.",r:"Acknowledge the concern, distinguish access from interpretation, and route the question to the clinical team.",say:"I can see why you'd have questions. A clinician needs to explain the result in the context of your care. I can help direct your message.",avoid:"Speculating that a result is normal or dangerous.",why:"Clinical meaning depends on context and responsibility."},
+ {t:"G. Two colleagues see different chart views",s:"A front desk employee can't find a document a nurse says is there.",r:"Confirm the correct chart and encounter, acknowledge that views differ by role, and coordinate through an approved channel without requesting unneeded access.",say:"I'm in the registration view and can't locate that document. Can you tell me where it lives or who can help?",avoid:"Assuming your colleague is wrong, or asking for unrestricted chart access.",why:"Taneja et al. found interface and workflow experiences vary across programs."},
+ {t:"H. A symptom seems time-sensitive",s:"A patient reports a concerning change while checking in.",r:"Activate clinic emergency or triage procedures immediately and notify authorized clinical staff. Don't delay for routine steps.",say:"I'm going to get a clinical team member right away.",avoid:"Deciding on your own that it can wait.",why:"Urgency changes the right channel and person. (Specific triage triggers must come from your clinic.)"}
+];
+
+const QUIZ=[
+ {q:"The chart lists a medication, but the patient says it has changed. What is best?",o:["Tell the patient the EHR must be correct.","Document the patient's report within scope and request clinician review.","Change the prescribed dose independently."],a:1,e:"The patient's report is a relevant source. A clinician or authorized workflow resolves the discrepancy."},
+ {q:"A patient doubts that a telephone payment request is legitimate. What should you say?",o:["“It's completely secure; there's nothing to worry about.”","“You must give it now.”","“I understand the concern. You can verify our office through an official channel.”"],a:2,e:"Trust comes from verifiable, accurate explanations, not pressure."},
+ {q:"The doctor hasn't responded to a potentially important chart message. What next?",o:["Assume they read it because it was saved.","Use the approved urgency/escalation channel and confirm receipt.","Delete the message."],a:1,e:"Documentation alone is not a successful handoff."},
+ {q:"A new trainee wants your EHR password. What is appropriate?",o:["Share it temporarily.","Send them a screenshot of the chart through personal email.","Refer them to their supervisor or the authorized access process."],a:2,e:"Access is role-based and credentials must never be shared."},
+ {q:"An AI summary sounds accurate but cites no source. What should happen?",o:["Treat it as confirmed.","Verify it against approved source records before authorized use.","Send it directly to the patient."],a:1,e:"Human oversight and source checks protect accuracy."},
+ {q:"Which message is best suited for the patient?",o:["“The medication reconciliation discrepancy requires clinician adjudication.”","“Let's check which medicines you currently take, then have your clinician review differences.”","“The record is inconsistent with the medication ontology.”"],a:1,e:"Accessible language meets the patient's communication needs."},
+ {q:"Why might two employees see different EHR information?",o:["One of them must be wrong.","EHR views and permissions can differ by role and setting.","HIPAA requires every employee to have identical access."],a:1,e:"Role-specific views and workflows are normal design and policy considerations."},
+ {q:"A patient asks a registration employee to interpret a new imaging result. Best action?",o:["Offer a speculative interpretation.","Direct the patient to the authorized clinical team for interpretation.","Ignore the question."],a:1,e:"The clinical meaning is outside the registration role."},
+ {q:"A patient reports a time-sensitive symptom at check-in. What channel fits?",o:["A routine, non-urgent portal message.","Clinic emergency/triage escalation immediately.","Wait until the next scheduled appointment."],a:1,e:"Urgency and role boundaries should drive the response."},
+ {q:"What is the main lesson of the Epic security case?",o:["Every Epic patient record was confirmed stolen.","AI eliminated all risks.","Security questions need accurate, carefully bounded communication without unsupported guarantees."],a:2,e:"The reports described identified vulnerabilities, not universal confirmed breaches."},
+ {q:"What does “closed loop” mean?",o:["Send one message and move on.","Get acknowledgment and make sure the action is owned and understood.","Avoid contacting other staff."],a:1,e:"TeamSTEPPS emphasizes check-back and reliable transfers of information."},
+ {q:"A patient disputes a record entry. What can a new MA generally do?",o:["Promise to delete the clinician's note.","Explain the clinic's amendment-request route and refer to responsible staff.","Refuse to tell the patient the process."],a:1,e:"HHS recognizes amendment requests. Organizational responsibilities determine handling."},
+ {q:"A caller says they're the patient's sibling and wants test results. What should you do?",o:["Disclose the result because they're family.","Follow identity and disclosure procedures, and route the request if unsure.","Tell them family members can never receive information."],a:1,e:"Relevant sharing may be permitted, but the relationship alone is not enough."},
+ {q:"An intern recognizes a friend's name in the EHR. What is appropriate?",o:["Open the chart out of curiosity.","Ask another employee to open it.","Access the record only if needed for an authorized work assignment."],a:2,e:"Technical access does not create permission to browse records."},
+ {q:"A nurse needs relevant information for treatment. What is the best response?",o:["Share it through the approved clinical channel within your role.","Refuse all sharing because of HIPAA.","Send the entire chart through a personal messaging app."],a:0,e:"HIPAA permits appropriate treatment communication. Approved access and safeguards still matter."},
+ {q:"A patient asks that calls go to an alternative number for privacy. What should you do?",o:["Dismiss the request.","Follow the confidential-communication request process.","Promise every restriction will automatically be granted."],a:1,e:"Reasonable confidential-communication requests must be accommodated by covered providers."},
+ {q:"An employee accidentally sends patient information to the wrong recipient. What next?",o:["Hide the error.","Decide independently that it's harmless.","Report promptly through the approved privacy incident pathway."],a:2,e:"Prompt reporting lets the organization assess and respond."}
+];
+
+const REFS={
+ refs1:[
+  "Olakotan, O., et al. (2025). Usability challenges in electronic health records: Impact on documentation burden and clinical workflow: A scoping review. <i>Journal of Evaluation in Clinical Practice, 31</i>, e70189.",
+  "Taneja, S., et al. (2025). Exploring the impact of an electronic health record implementation on user experiences across clinical programmes in a large Canadian community hospital: A qualitative study. <i>BMJ Open, 15</i>, e095771.",
+  "Levy, D. R., et al. (2024). Defining documentation burden (DocBurden) and excessive DocBurden for all health professionals: A scoping review. <i>Applied Clinical Informatics, 15</i>(5), 898–913.",
+  "Green, J. (2025, August 19). How your EHR can help you avoid medical errors. <i>EHR in Practice</i>."],
+ refs2:[
+  "James, T. (2025, February 13). Health care leaders' role in ensuring success with AI adoption. <i>Harvard Medical School</i>.",
+  "Tun, H. M., et al. (2025). Trust in artificial intelligence–based clinical decision support systems among health care workers: Systematic review. <i>Journal of Medical Internet Research, 27</i>, e69678.",
+  "Hoffman, J., et al. (2025). Overcoming barriers and enabling artificial intelligence adoption in allied health clinical practice: A qualitative study. <i>Digital Health, 11</i>.",
+  "Salve, P., et al. (2026). Trust and reliance on artificial intelligence–based clinical decision support systems: Implications for nursing practice. <i>Investigación y Educación en Enfermería, 44</i>(2), e02.",
+  "Avula, S. B. (2025). Oracle autonomous database for transforming database administration by harnessing artificial intelligence. <i>2025 IEEE Global Conference in Emerging Technology (GINOTECH)</i>. <a href=\"https://doi.org/10.1109/GINOTECH63460.2025.11076743\" target=\"_blank\" rel=\"noopener\">doi.org/10.1109/GINOTECH63460.2025.11076743</a> (technical context; not directly clinical).",
+  "Patel, V. L., et al. (2002). Emerging paradigms of cognition in medical decision-making. <i>Journal of Biomedical Informatics, 35</i>(1), 52–75."],
+ refs3:[
+  "Hoffman, M. F., & Ford, D. J. (2009). <i>Organizational rhetoric: Situations and strategies</i>. SAGE Publications. (WRT 307 chapters 3, 4, 5, 7, and 9.)"],
+ refs4:[
+  "Rowland, C. (2026, September 30). Major medical records firm uses A.I. tool and finds flaws that threaten patient privacy. <i>The New York Times</i>.",
+  "Whittaker, Z. (2026, October 2). Medical records giant Epic pauses product development to fix security bugs that risk patients' data. <i>TechCrunch</i>."],
+ refs5:[
+  "Medical assistant, outpatient neurology practice. Personal interview, October 6, 2026.",
+  "Takach, P., Syracuse University School of Information Studies. Personal interview, October 12, 2026.",
+  "<small>Interviews are unpublished primary research and have no public link.</small>"],
+ refs6:[
+  "HHS. <a href=\"https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html\" target=\"_blank\" rel=\"noopener\">Summary of the HIPAA Privacy Rule</a>.",
+  "HHS. <a href=\"https://www.hhs.gov/hipaa/for-individuals/index.html\" target=\"_blank\" rel=\"noopener\">HIPAA for Individuals (your rights under HIPAA)</a>.",
+  "HHS. <a href=\"https://www.hhs.gov/hipaa/for-professionals/security/index.html\" target=\"_blank\" rel=\"noopener\">The HIPAA Security Rule</a>.",
+  "HHS. <a href=\"https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/access/index.html\" target=\"_blank\" rel=\"noopener\">Individuals' right under HIPAA to access their health information</a>.",
+  "HHS. <a href=\"https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/disclosures-treatment-payment-health-care-operations/index.html\" target=\"_blank\" rel=\"noopener\">Uses and disclosures for treatment, payment, and health care operations</a>.",
+  "HHS. <a href=\"https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/minimum-necessary-requirement/index.html\" target=\"_blank\" rel=\"noopener\">Minimum necessary requirement</a>.",
+  "HHS. Guidance on communicating with family members, friends, and others involved in a patient's care. Search “HHS HIPAA family members and friends” at <a href=\"https://www.hhs.gov/hipaa\" target=\"_blank\" rel=\"noopener\">hhs.gov/hipaa</a>."],
+ refs7:[
+  "Agency for Healthcare Research and Quality (AHRQ). <a href=\"https://www.ahrq.gov/teamstepps-program/index.html\" target=\"_blank\" rel=\"noopener\">TeamSTEPPS</a>. Covers SBAR, check-back, handoffs, speaking up, mutual support, and team leadership."]
+};
+
+/* ---------- HELPERS ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- NAV ---------- */
+const nav=$("#nav");
+SECTIONS.forEach(s=>{
+  const b=document.createElement("button");
+  b.textContent=s.label; b.dataset.go=s.id;
+  nav.appendChild(b);
+});
+$("#homecards").innerHTML=SECTIONS.filter(s=>["journey","roles","scenarios","quiz","sources"].includes(s.id)).map(s=>`<button class="navcard" data-go="${s.id}"><b>${s.label} →</b><span>${s.desc}</span></button>`).join("");
+
+function show(id,push=true){
+  if(!SECTIONS.some(s=>s.id===id)) id="start";
+  $$(".view").forEach(v=>v.hidden=v.id!==id);
+  $$("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===id?"page":"false"));
+  if(push) history.replaceState(null,"","#"+id);
+  window.scrollTo({top:0});
+  const h=$("#"+id+" h2"); if(h) h.focus({preventScroll:true});
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-go]"); if(b) show(b.dataset.go);
+});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1),false));
+
+/* ---------- JOURNEY ---------- */
+let cur=0;
+const stepBtns=$("#stepBtns");
+STEPS.forEach((s,i)=>{
+  const b=document.createElement("button");
+  b.textContent=(i+1)+". "+s.t; b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{cur=i;renderStep()};
+  stepBtns.appendChild(b);
+});
+function renderStep(){
+  const s=STEPS[cur];
+  $$("#stepBtns button").forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+  $("#stepPanel").innerHTML=`
+    <div class="progress" aria-hidden="true"><i style="width:${(cur+1)/STEPS.length*100}%"></i></div>
+    <span class="tag">Step ${cur+1} of ${STEPS.length}</span>
+    <h3 style="margin-top:.6rem">${esc(s.t)}</h3>
+    <div class="meta">
+      <p><span class="label">The moment</span>${esc(s.moment)}</p>
+      <p><span class="label">Who leads</span>${esc(s.who)}</p>
+    </div>
+    <p class="label">Best practice</p><p>${esc(s.best)}</p>
+    <p class="label">What you might say</p><div class="say">“${esc(s.say)}”</div>
+    <p class="label">Avoid</p><div class="avoid">${esc(s.avoid)}</div>
+    <p class="label">EHR check</p><p style="margin:0">Confirm the correct record and chart context. Document or route only within your authorized permissions. <span class="tag warn">Policy check required</span></p>`;
+  $("#prevStep").disabled=cur===0;
+  $("#nextStep").disabled=cur===STEPS.length-1;
+  $("#nextStep").textContent=cur===STEPS.length-1?"End of visit ✓":"Next step →";
+}
+$("#prevStep").onclick=()=>{if(cur>0){cur--;renderStep()}};
+$("#nextStep").onclick=()=>{if(cur<STEPS.length-1){cur++;renderStep()}};
+renderStep();
+
+/* ---------- ROLES ---------- */
+let role=0, aud="p";
+const roleBtns=$("#roleBtns");
+ROLES.forEach((r,i)=>{
+  const b=document.createElement("button");
+  b.textContent=r.n; b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{role=i;renderRole()};
+  roleBtns.appendChild(b);
+});
+function renderRole(){
+  const r=ROLES[role];
+  $$("#roleBtns button").forEach((b,i)=>b.setAttribute("aria-pressed",i===role));
+  $("#rolePanel").innerHTML=`<h3 style="margin-top:0">${esc(r.n)}</h3>
+    <div class="meta"><p><span class="label">Typically communicates about</span>${esc(r.about)}</p>
+    <p><span class="label">Routes / verifies with</span>${esc(r.route)}</p></div>
+    <p class="label">Keep in mind</p><p style="margin:0">${esc(r.tip)}</p>`;
+}
+renderRole();
+function renderScripts(){
+  $("#scripts").innerHTML=SCRIPTS.map(s=>`<div class="card"><p class="label">When you know…</p><b style="font-family:'Segoe UI',sans-serif;color:var(--navy)">${esc(s.k)}</b><div class="say" style="margin-bottom:0">“${esc(s[aud])}”</div></div>`).join("");
+  $$("#audBtns button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===aud));
+}
+$("#audBtns").onclick=e=>{const b=e.target.closest("button");if(b){aud=b.dataset.a;renderScripts()}};
+renderScripts();
+
+/* ---------- VERIFY ---------- */
+$("#verify").innerHTML=VERIFY.map(v=>`<button aria-expanded="false"><span class="ltr">${v[0]}</span><span class="txt"><b>${v[1]}</b><span class="more">${esc(v[2])}</span></span></button>`).join("");
+$("#verify").onclick=e=>{const b=e.target.closest("button");if(b)b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true")};
+
+/* ---------- PRIVACY ---------- */
+$("#rights").innerHTML=RIGHTS.map(r=>`<details><summary>${esc(r[0])}</summary><div class="body"><p>${esc(r[1])}</p><p class="label">What you might say</p><div class="say" style="margin-bottom:0">“${esc(r[2])}”</div></div></details>`).join("");
+$("#privJourney").innerHTML=PRIV_J.map(p=>`<div class="card"><p class="label">${esc(p[0])}</p><p style="margin:0">${esc(p[1])}</p></div>`).join("");
+$("#privScn").innerHTML=PRIV_S.map(p=>`<div class="card scn"><h4>${esc(p[0])}</h4><button class="btn ghost" aria-expanded="false">Show response</button><div class="reveal"><p>${esc(p[1])}</p><div class="say" style="margin-bottom:0">${esc(p[2])}</div></div></div>`).join("");
+
+/* ---------- SCENARIOS ---------- */
+$("#scnGrid").innerHTML=SCN.map(s=>`<div class="card scn"><h4>${esc(s.t)}</h4><p>${esc(s.s)}</p><button class="btn ghost" aria-expanded="false">What would you do? Show response</button>
+  <div class="reveal"><p class="label">Recommended</p><p>${esc(s.r)}</p><p class="label">You might say</p><div class="say">“${esc(s.say)}”</div><p class="label">Avoid</p><div class="avoid">${esc(s.avoid)}</div><p class="label">Why it matters</p><p style="margin:0">${esc(s.why)}</p></div></div>`).join("");
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".scn > button"); if(!b) return;
+  const c=b.parentElement; c.classList.toggle("open");
+  const open=c.classList.contains("open");
+  b.setAttribute("aria-expanded",open);
+  b.textContent=open?"Hide response":(c.closest("#scnGrid")?"What would you do? Show response":"Show response");
+});
+
+/* ---------- QUIZ ---------- */
+let qi=0, score=0, order=[], answered=false;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){qi=0;score=0;renderQ()}
+function renderQ(){
+  const box=$("#quizBox");
+  if(qi>=QUIZ.length){
+    const pct=Math.round(score/QUIZ.length*100);
+    box.innerHTML=`<p class="label">Complete</p><div class="score">${score} / ${QUIZ.length}</div>
+      <p>${pct>=80?"Strong judgment. Keep checking your clinic's own policies.":pct>=50?"Good start. Revisit the sections linked below and try again.":"This is exactly what practice is for. Review the sections below and replay."} This score is for practice only.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn" id="again">Play again</button>
+      <button class="btn ghost" data-go="scenarios">Review scenarios</button>
+      <button class="btn ghost" data-go="privacy">Review privacy</button></div>`;
+    $("#again").onclick=startQuiz; return;
+  }
+  const q=QUIZ[qi]; answered=false;
+  order=shuffle(q.o.map((t,i)=>({t,i})));
+  box.innerHTML=`<div class="progress" aria-hidden="true"><i style="width:${qi/QUIZ.length*100}%"></i></div>
+    <span class="tag">Question ${qi+1} of ${QUIZ.length}</span>
+    <h3 style="margin-top:.7rem" id="qtext">${esc(q.q)}</h3>
+    <div role="group" aria-labelledby="qtext" id="opts">${order.map((o,k)=>`<button class="opt" data-k="${k}"><b>${"ABC"[k]}.</b> ${esc(o.t)}</button>`).join("")}</div>
+    <div id="fb" aria-live="polite"></div>`;
+  $$("#opts .opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+}
+function pick(k){
+  if(answered) return; answered=true;
+  const q=QUIZ[qi], ok=order[k].i===q.a;
+  if(ok) score++;
+  $$("#opts .opt").forEach((b,idx)=>{
+    b.disabled=true;
+    if(order[idx].i===q.a) b.classList.add("right");
+    else if(idx===k) b.classList.add("wrong");
+  });
+  $("#fb").innerHTML=`<div class="fb ${ok?"right":"wrong"}"><b>${ok?"✓ Correct.":"✗ Not quite."}</b> ${esc(q.e)}</div>
+    <button class="btn" id="nextQ">${qi===QUIZ.length-1?"See results":"Next question →"}</button>`;
+  $("#nextQ").onclick=()=>{qi++;renderQ();$("#qtext")?.scrollIntoView({block:"center"})};
+  $("#nextQ").focus();
+}
+startQuiz();
+
+/* ---------- SOURCES ---------- */
+Object.keys(REFS).forEach(id=>{$("#"+id).innerHTML=REFS[id].map(r=>`<li>${r}</li>`).join("")});
+
+/* ---------- INIT ---------- */
+show(location.hash.slice(1)||"start",false);
+</script>
+</body>
+</html>
