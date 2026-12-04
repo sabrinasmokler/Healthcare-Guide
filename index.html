@@ -69,6 +69,10 @@ h3{color:var(--navy);margin:1.8rem 0 .6rem;font-size:1.25rem}
 .habits li{counter-increment:h;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem .8rem 3.4rem;position:relative}
 .habits li::before{content:counter(h);position:absolute;left:.9rem;top:.7rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 .9rem "Segoe UI",sans-serif}
 
+.quote{margin:1.4rem 0;background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;padding:1rem 1.3rem}
+.quote p{font-size:1.15rem;font-style:italic;margin:0 0 .5rem;color:var(--navy)}
+.quote cite{display:block;font:600 .88rem "Segoe UI",sans-serif;color:var(--teal-d);font-style:normal}
+.quote small{display:block;margin-top:.5rem;color:var(--muted)}
 /* team diagram */
 .diagram{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem}
 .rolegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
@@ -165,13 +169,27 @@ footer .motto{font:700 1.05rem "Segoe UI",sans-serif;color:#fff}
 <!-- START -->
 <section class="view" id="start" aria-labelledby="h-start">
   <div class="hero">
-    <h2 id="h-start" class="page" tabindex="-1" style="color:#fff">Welcome to the team. Let's talk about how we talk.</h2>
-    <p><b>What this is:</b> a practical guide to how people in an outpatient clinic talk to patients and to each other.</p>
-    <p><b>Why it matters:</b> The first person a patient speaks with is often at the front desk, and everyone they meet after that shapes their care. Each of those employees needs to know what is expected of them, what to say, and who to pass information to. The EHR connects the team, but it only works when people communicate clearly.</p>
-    <p class="motto">Built for new hires and interns, especially medical assistants and front desk staff.</p>
+    <h2 id="h-start" class="page" tabindex="-1" style="color:#fff">How to communicate with patients and teammates in an outpatient clinic</h2>
+    <p><b>What this is:</b> a practical guide for new medical assistants, front desk staff, and interns. It shows what to say, who to tell, and what to check at each point in a patient visit.</p>
+    <p><b>Why it matters:</b> The first person a patient speaks with is often at the front desk, and everyone they meet after that adds to the picture. Each person holds a piece of the information, and care suffers when those pieces don't reach each other.</p>
+    <p><b>How the team connects:</b> The EHR links everyone in one system, but it can't make sure information was seen or understood. That takes people communicating clearly with one another.</p>
   </div>
 
-  <h3 style="margin-top:0">Four things this handbook teaches</h3>
+  <blockquote class="quote">
+    <p>“A physician and a nurse viewing a patient chart may see the same information displayed differently.”</p>
+    <cite>Taneja (2025), study of staff after an Epic implementation at a Canadian hospital</cite>
+    <small>One physician in the same study said, “I feel things are missed” (about documenting in the system). When colleagues see different things, no one can assume the others have seen what they have, so the team has to tell each other.</small>
+  </blockquote>
+
+  <h3>What makes this practical</h3>
+  <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <button class="navcard" data-go="roles"><b>Ready-to-use scripts</b><span>Exact words to say to patients and to coworkers.</span></button>
+    <button class="navcard" data-go="journey"><b>A visit, step by step</b><span>What to say, avoid, and check at each stage.</span></button>
+    <button class="navcard" data-go="start" onclick="document.getElementById('quickguide').scrollIntoView({behavior:'smooth'})"><b>First-weeks checklist</b><span>Six habits for new interns and medical assistants.</span></button>
+    <button class="navcard" data-go="scenarios"><b>Practice with feedback</b><span>Real situations and a quiz that explains why.</span></button>
+  </div>
+
+  <h3>Four things this handbook teaches</h3>
   <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
     <button class="navcard" data-go="team"><b>1. Understand the Team →</b><span>How different roles contribute to the patient experience and depend on one another.</span></button>
     <button class="navcard" data-go="journey"><b>2. Communicate Effectively →</b><span>Adapt your message to different audiences, situations, and responsibilities.</span></button>
@@ -179,7 +197,7 @@ footer .motto{font:700 1.05rem "Segoe UI",sans-serif;color:#fff}
     <button class="navcard" data-go="privacy"><b>4. Protect Patient Trust →</b><span>HIPAA, confidentiality, professional ethics, and shared accountability.</span></button>
   </div>
 
-  <h3>Quick guide for interns and medical assistants</h3>
+  <h3 id="quickguide">Quick guide for interns and medical assistants</h3>
   <div class="card">
     <p style="margin-top:0">Starting a new job and not sure what's expected? Keep these in your pocket for your first weeks.</p>
     <ul class="checklist">
@@ -195,9 +213,6 @@ footer .motto{font:700 1.05rem "Segoe UI",sans-serif;color:#fff}
       <button class="btn ghost" data-go="journey">Follow a patient visit</button>
     </div>
   </div>
-
-  <h3>More to explore</h3>
-  <div class="grid g3" id="homecards"></div>
 
   <div class="policy"><strong>Policy check required.</strong> This is a communication-learning tool, not a replacement for your clinic's training, policies, or emergency procedures. Wherever you see this marker, confirm your clinic's own process.</div>
 </section>
@@ -243,8 +258,8 @@ footer .motto{font:700 1.05rem "Segoe UI",sans-serif;color:#fff}
 
   <h3>What the research says</h3>
   <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
-    <div class="card"><p class="label">Taneja et al. (2025)</p><p style="margin:0">Employees on the same Epic system had different workflows, information displays, and communication challenges.</p></div>
-    <div class="card"><p class="label">Olakotan et al. (2025)</p><p style="margin:0">Fragmented information, complicated interfaces, and documentation burden can disrupt workflows.</p></div>
+    <div class="card"><p class="label">Taneja (2025)</p><p style="margin:0">Employees on the same Epic system had different workflows, information displays, and communication challenges.</p></div>
+    <div class="card"><p class="label">Olakotan (2025)</p><p style="margin:0">Fragmented information, complicated interfaces, and documentation burden can disrupt workflows.</p></div>
     <div class="card"><p class="label">Medical assistant interview</p><p style="margin:0">Technology makes information accessible, but employees still adapt how they communicate to each patient and situation.</p></div>
     <div class="card"><p class="label">Hoffman &amp; Ford (2009)</p><p style="margin:0">Communication in organizations is shaped by context, audience, professional authority, and power relationships.</p></div>
   </div>
@@ -330,7 +345,7 @@ footer .motto{font:700 1.05rem "Segoe UI",sans-serif;color:#fff}
 
   <h3>Case study: one platform, different workflows</h3>
   <div class="card">
-    <p>Taneja et al. (2025) interviewed 66 people across seven clinical programs at a Canadian hospital after an Epic implementation. Participants reported benefits like better communication and record access alongside information overload, more clerical tasks, and difficulties in some outpatient settings.</p>
+    <p>Taneja (2025) interviewed 66 people across seven clinical programs at a Canadian hospital after an Epic implementation. Participants reported benefits like better communication and record access alongside information overload, more clerical tasks, and difficulties in some outpatient settings.</p>
     <p style="margin-bottom:0"><b>Takeaway:</b> technology is experienced through local roles and workflows. Ask, <i>"Where is the definitive information for my role, and who do I contact if I can't find it?"</i></p>
   </div>
 
@@ -523,7 +538,7 @@ const SCN=[
  {t:"D. An intern asks to use your login",s:"A trainee can't open a chart they need and asks to borrow your credentials.",r:"Decline, connect them with a supervisor and legitimate access support, and keep patient information in approved channels.",say:"I can't share my login, but I can help you reach your preceptor or our access-support team.",avoid:"Credential sharing, or screenshots sent to personal accounts.",why:"Access rules matter even when someone is just trying to help."},
  {t:"E. An AI draft includes an unsupported diagnosis",s:"An approved drafting tool produces a fluent but inaccurate sentence.",r:"Stop distribution, identify the conflicting source, and send it to the responsible authorized reviewer.",say:"This draft doesn't match the source documentation. It needs review and correction before it can be used.",avoid:"Copying a persuasive-sounding draft into a patient message.",why:"Fluency is not clinical accuracy."},
  {t:"F. A result appears before the clinician explains it",s:"A patient sees a result in the portal and asks the checkout worker what it means.",r:"Acknowledge the concern, distinguish access from interpretation, and route the question to the clinical team.",say:"I can see why you'd have questions. A clinician needs to explain the result in the context of your care. I can help direct your message.",avoid:"Speculating that a result is normal or dangerous.",why:"Clinical meaning depends on context and responsibility."},
- {t:"G. Two colleagues see different chart views",s:"A front desk employee can't find a document a nurse says is there.",r:"Confirm the correct chart and encounter, acknowledge that views differ by role, and coordinate through an approved channel without requesting unneeded access.",say:"I'm in the registration view and can't locate that document. Can you tell me where it lives or who can help?",avoid:"Assuming your colleague is wrong, or asking for unrestricted chart access.",why:"Taneja et al. found interface and workflow experiences vary across programs."},
+ {t:"G. Two colleagues see different chart views",s:"A front desk employee can't find a document a nurse says is there.",r:"Confirm the correct chart and encounter, acknowledge that views differ by role, and coordinate through an approved channel without requesting unneeded access.",say:"I'm in the registration view and can't locate that document. Can you tell me where it lives or who can help?",avoid:"Assuming your colleague is wrong, or asking for unrestricted chart access.",why:"Taneja found interface and workflow experiences vary across programs."},
  {t:"H. A symptom seems time-sensitive",s:"A patient reports a concerning change while checking in.",r:"Activate clinic emergency or triage procedures immediately and notify authorized clinical staff. Don't delay for routine steps.",say:"I'm going to get a clinical team member right away.",avoid:"Deciding on your own that it can wait.",why:"Urgency changes the right channel and person. (Specific triage triggers must come from your clinic.)"}
 ];
 
@@ -549,17 +564,17 @@ const QUIZ=[
 
 const REFS={
  refs1:[
-  "Olakotan, O., et al. (2025). Usability challenges in electronic health records: Impact on documentation burden and clinical workflow: A scoping review. <i>Journal of Evaluation in Clinical Practice, 31</i>, e70189.",
-  "Taneja, S., et al. (2025). Exploring the impact of an electronic health record implementation on user experiences across clinical programmes in a large Canadian community hospital: A qualitative study. <i>BMJ Open, 15</i>, e095771.",
-  "Levy, D. R., et al. (2024). Defining documentation burden (DocBurden) and excessive DocBurden for all health professionals: A scoping review. <i>Applied Clinical Informatics, 15</i>(5), 898–913.",
+  "Olakotan, O. (2025). Usability challenges in electronic health records: Impact on documentation burden and clinical workflow: A scoping review. <i>Journal of Evaluation in Clinical Practice, 31</i>, e70189.",
+  "Taneja, S. (2025). Exploring the impact of an electronic health record implementation on user experiences across clinical programmes in a large Canadian community hospital: A qualitative study. <i>BMJ Open, 15</i>, e095771.",
+  "Levy, D. R. (2024). Defining documentation burden (DocBurden) and excessive DocBurden for all health professionals: A scoping review. <i>Applied Clinical Informatics, 15</i>(5), 898–913.",
   "Green, J. (2025, August 19). How your EHR can help you avoid medical errors. <i>EHR in Practice</i>."],
  refs2:[
   "James, T. (2025, February 13). Health care leaders' role in ensuring success with AI adoption. <i>Harvard Medical School</i>.",
-  "Tun, H. M., et al. (2025). Trust in artificial intelligence–based clinical decision support systems among health care workers: Systematic review. <i>Journal of Medical Internet Research, 27</i>, e69678.",
-  "Hoffman, J., et al. (2025). Overcoming barriers and enabling artificial intelligence adoption in allied health clinical practice: A qualitative study. <i>Digital Health, 11</i>.",
-  "Salve, P., et al. (2026). Trust and reliance on artificial intelligence–based clinical decision support systems: Implications for nursing practice. <i>Investigación y Educación en Enfermería, 44</i>(2), e02.",
+  "Tun, H. M. (2025). Trust in artificial intelligence–based clinical decision support systems among health care workers: Systematic review. <i>Journal of Medical Internet Research, 27</i>, e69678.",
+  "Hoffman, J. (2025). Overcoming barriers and enabling artificial intelligence adoption in allied health clinical practice: A qualitative study. <i>Digital Health, 11</i>.",
+  "Salve, P. (2026). Trust and reliance on artificial intelligence–based clinical decision support systems: Implications for nursing practice. <i>Investigación y Educación en Enfermería, 44</i>(2), e02.",
   "Avula, S. B. (2025). Oracle autonomous database for transforming database administration by harnessing artificial intelligence. <i>2025 IEEE Global Conference in Emerging Technology (GINOTECH)</i>. <a href=\"https://doi.org/10.1109/GINOTECH63460.2025.11076743\" target=\"_blank\" rel=\"noopener\">doi.org/10.1109/GINOTECH63460.2025.11076743</a> (technical context; not directly clinical).",
-  "Patel, V. L., et al. (2002). Emerging paradigms of cognition in medical decision-making. <i>Journal of Biomedical Informatics, 35</i>(1), 52–75."],
+  "Patel, V. L. (2002). Emerging paradigms of cognition in medical decision-making. <i>Journal of Biomedical Informatics, 35</i>(1), 52–75."],
  refs3:[
   "Hoffman, M. F., & Ford, D. J. (2009). <i>Organizational rhetoric: Situations and strategies</i>. SAGE Publications. (WRT 307 chapters 3, 4, 5, 7, and 9.)"],
  refs4:[
@@ -593,7 +608,6 @@ SECTIONS.forEach(s=>{
   b.textContent=s.label; b.dataset.go=s.id;
   nav.appendChild(b);
 });
-$("#homecards").innerHTML=SECTIONS.filter(s=>["journey","roles","scenarios","quiz","sources"].includes(s.id)).map(s=>`<button class="navcard" data-go="${s.id}"><b>${s.label} →</b><span>${s.desc}</span></button>`).join("");
 
 function show(id,push=true){
   if(!SECTIONS.some(s=>s.id===id)) id="start";
